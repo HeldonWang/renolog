@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>装修平面助手</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/theme.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="app-chrome" id="appChrome"></div>
+  <header>
+    <div>
+      <div class="meta">西北旺 HJ-18 · 902</div>
+      <h1>装修平面 <em>助手</em></h1>
+      <p class="lead">点位图画灯和智能设备；效果图看每个房间长什么样；灯光回路看几开开关接到哪。右上角锈色「保存」会记住你现在的布置。</p>
+    </div>
+    <div class="meta" id="status">本机保存</div>
+  </header>
+  <div class="module-grid">
+    <a class="module-card" href="modules/点位图/index.html">
+      <div class="kicker">灯和设备</div>
+      <h2>点位图</h2>
+      <p>灯和智能设备画在户型上。灯带是虚线方框，线性灯是虚线。下面有房间清单，能导出 Markdown。</p>
+      <div class="go">打开点位图 →</div>
+    </a>
+    <a class="module-card" href="modules/灯光回路/index.html">
+      <div class="kicker">开关接线</div>
+      <h2>灯光回路</h2>
+      <p>哪个开关的第几键管哪盏灯。实线是过开关通断，虚线是常通电、按键只发信号。给电工看的那种。</p>
+      <div class="go">打开灯光回路 →</div>
+    </a>
+    <a class="module-card" href="modules/效果图/index.html">
+      <div class="kicker">房间样子</div>
+      <h2>效果图</h2>
+      <p>第四版先看（客厅、主卧、次卧去掉地毯）。按房间看，点开能放大。也能切回第三版对照。</p>
+      <div class="go">打开效果图 →</div>
+    </a>
+    <a class="module-card" href="modules/图纸库/index.html">
+      <div class="kicker">底图</div>
+      <h2>图纸库</h2>
+      <p>切换家具布置图，或加上你自己的平面图。指南针也可以按图改。点位和回路都跟「当前图纸」走。</p>
+      <div class="go">打开图纸库 →</div>
+    </a>
+  </div>
+  <section class="rooms">
+    <div class="card">
+      <h2>怎么用</h2>
+      <ul class="tips">
+        <li>请双击文件夹里的 <strong>启动工作台</strong> 再进。不要只双击 index.html，那样点位会丢。</li>
+        <li>改完点右上角锈色的<strong>保存</strong>，会留下一笔记忆。工作台下面也能看到最近几次。</li>
+        <li>数据在本机 <strong>data/plan-db.json</strong>。换电脑把整个「装修平面助手」文件夹拷走即可。</li>
+        <li>图的右边是北、左边是南。给师傅看之前先对一下朝向。</li>
+        <li>这是对照现场的工作图，不能当水电施工图签字用。</li>
+      </ul>
+    </div>
+  </section>
+  <section class="rooms" id="memoryHome"></section>
+  <div class="toast" id="toast"></div>
+  <script>window.PLAN_ROOT = ".";</script>
+  <script src="shared/util.js?v=20260908-5"></script>
+  <script src="shared/types.js?v=20260908-5"></script>
+  <script src="shared/factory-902.js?v=20260908-5"></script>
+  <script src="shared/store.js?v=20260908-5"></script>
+  <script src="shared/svg.js?v=20260908-5"></script>
+  <script src="shared/nav.js?v=20260908-5"></script>
+  <script>
+    PlanApp.ready.then(function () {
+      PlanNav.mount("home");
+      const n = PlanApp.getPoints().length;
+      document.getElementById("status").textContent = PlanApp.activePlan().name + " · " + n + " 个点";
+    });
+  </script>
+</body>
+</html>

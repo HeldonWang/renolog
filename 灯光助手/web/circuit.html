@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>回路负荷 · 灯光助手</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero hero-tool">
+      <div class="wrap hero-tool-inner">
+        <span class="hero-badge">220V · 空开 80%</span>
+        <h1>回路<em>负荷</em></h1>
+        <p class="hero-subtitle">家里照明回路常用 10A / 16A。长期负荷按空开的 80% 来留。这是估算，电工图纸说了算。</p>
+      </div>
+    </section>
+    <section class="calc-section">
+      <div class="wrap"><div class="calc-shell">
+        <form id="form">
+          <div class="cf-row cf-cols-3">
+            <div class="cf-field"><label for="watts">这一路灯光 W</label><input id="watts" type="number" value="400" min="0" step="10" /></div>
+            <div class="cf-field"><label for="breaker">空开</label>
+              <select id="breaker">
+                <option value="10" selected>10A</option>
+                <option value="16">16A</option>
+                <option value="20">20A</option>
+                <option value="32">32A</option>
+              </select>
+            </div>
+            <div class="cf-field cf-actions"><button class="btn btn-primary cf-submit" type="submit">算负荷</button></div>
+          </div>
+          <div class="cf-error" id="err" hidden></div>
+        </form>
+        <div class="calc-result" id="result" hidden></div>
+      </div></div>
+    </section>
+  </main>
+  <script type="module" src="/circuit.ts"></script>
+</body>
+</html>

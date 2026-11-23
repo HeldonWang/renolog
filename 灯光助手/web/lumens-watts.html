@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>流明 ↔ 瓦数 · 灯光助手</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero hero-tool">
+      <div class="wrap hero-tool-inner">
+        <span class="hero-badge">光效默认 90 lm/W</span>
+        <h1>流明 <em>↔</em> 瓦数</h1>
+        <p class="hero-subtitle">瓦是耗电，流明才是亮。筒灯大约 90 lm/W，家用吸顶大约 100。800 lm 大约相当于以前 60W 白炽灯。</p>
+      </div>
+    </section>
+    <section class="conv-section">
+      <div class="wrap">
+        <div class="conv-shell">
+          <form id="form">
+            <div class="conv-row">
+              <div class="conv-field"><label for="lumens">流明 lm</label><input id="lumens" type="number" value="800" min="0" step="10" /></div>
+              <button class="conv-swap" id="swap" type="button" aria-label="对调">⇄</button>
+              <div class="conv-field"><label for="watts">瓦数 W</label><input id="watts" type="number" value="8.9" min="0" step="0.1" /></div>
+            </div>
+            <div class="cf-row cf-cols-2" style="margin-top:16px">
+              <div class="cf-field"><label for="preset">光源</label><select id="preset"></select></div>
+              <div class="cf-field"><label for="lmPerW">光效 lm/W</label><input id="lmPerW" type="number" value="90" min="1" step="1" /></div>
+            </div>
+            <div class="cf-actions" style="margin-top:16px">
+              <button class="btn btn-primary cf-submit" type="submit">换算</button>
+            </div>
+            <span class="conv-hint" id="hint"></span>
+            <div class="cf-error" id="err" hidden></div>
+          </form>
+          <div class="calc-result" id="result" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/lumens-watts.ts"></script>
+</body>
+</html>

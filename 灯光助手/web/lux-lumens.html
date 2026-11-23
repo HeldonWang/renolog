@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>照度 ↔ 流明 · 灯光助手</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero hero-tool">
+      <div class="wrap hero-tool-inner">
+        <span class="hero-badge">流明法</span>
+        <h1>照度 <em>↔</em> 流明</h1>
+        <p class="hero-subtitle">所需流明 = 目标 lux × 面积 ÷ (CU × MF)。默认 CU 0.55（宽配光筒灯）、MF 0.80（家里一般清洁）。</p>
+      </div>
+    </section>
+    <section class="conv-section">
+      <div class="wrap">
+        <div class="conv-shell">
+          <form id="form">
+            <div class="conv-row">
+              <div class="conv-field"><label for="lux">照度 lux</label><input id="lux" type="number" value="150" min="1" step="5" /></div>
+              <button class="conv-swap" id="swap" type="button" aria-label="对调">⇄</button>
+              <div class="conv-field"><label for="lumens">流明 lm</label><input id="lumens" type="number" value="6818" min="1" step="10" /></div>
+            </div>
+            <div class="cf-row cf-cols-3" style="margin-top:16px">
+              <div class="cf-field"><label for="area">面积 m²</label><input id="area" type="number" value="20" min="0.5" step="0.1" /></div>
+              <div class="cf-field"><label for="cu">CU</label><input id="cu" type="number" value="0.55" min="0.3" max="0.9" step="0.01" /></div>
+              <div class="cf-field"><label for="mf">MF</label><input id="mf" type="number" value="0.8" min="0.5" max="1" step="0.01" /></div>
+            </div>
+            <div class="cf-actions" style="margin-top:16px"><button class="btn btn-primary cf-submit" type="submit">换算</button></div>
+            <div class="cf-error" id="err" hidden></div>
+          </form>
+          <div class="calc-result" id="result" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/lux-lumens.ts"></script>
+</body>
+</html>

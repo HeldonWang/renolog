@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>整屋方案 · 灯光助手</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero hero-tool">
+      <div class="wrap hero-tool-inner">
+        <span class="hero-badge">902 可预填</span>
+        <h1>整屋<em>方案</em></h1>
+        <p class="hero-subtitle">一间一间加入，汇总流明和灯具。可挂户型图。</p>
+      </div>
+    </section>
+    <section class="calc-section">
+      <div class="wrap">
+        <div class="calc-shell">
+          <form id="addForm">
+            <div class="cf-row cf-cols-2">
+              <div class="cf-field"><label for="preset">从预填加入</label><select id="preset"></select></div>
+              <div class="cf-field cf-actions"><button class="btn btn-primary cf-submit" type="submit">加入这一间</button></div>
+            </div>
+            <div class="cf-field" style="margin-bottom:16px">
+              <label for="planFile">户型图（可选）</label>
+              <label class="file-drop" id="fileDrop">
+                <input id="planFile" type="file" accept="image/*,.pdf" />
+                <span class="file-drop-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v10M7 10l5-5 5 5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18h14" stroke-linecap="round"/></svg>
+                </span>
+                <span class="file-drop-copy">
+                  <strong>放入户型图</strong>
+                  <small id="fileMeta">拖进来，或点这里选</small>
+                </span>
+              </label>
+            </div>
+            <div class="cf-field" style="margin-bottom:8px">
+              <label>用哪一层光</label>
+              <div id="layerPicker"></div>
+            </div>
+          </form>
+          <div class="house-preview" id="preview" hidden><img id="previewImg" alt="户型图预览" /></div>
+          <div class="calc-result" id="board"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/house.ts"></script>
+</body>
+</html>

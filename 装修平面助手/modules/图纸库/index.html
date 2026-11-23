@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>图纸库 · 装修平面助手</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/theme.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="app-chrome" id="appChrome"></div>
+  <header>
+    <div>
+      <div class="meta">一张底图，点位和回路都跟着它</div>
+      <h1>图纸 <em>库</em></h1>
+      <p class="lead">902 自带博洛尼家具布置图。以后可以再加原始户型、水电图。点「用作当前图纸」后，点位图和灯光回路都会换成这一张。指南针按图改，锈色箭头永远指北。</p>
+    </div>
+    <div class="meta" id="status">图纸库</div>
+  </header>
+  <div class="toolbar">
+    <label class="file-btn">新增一张底图<input type="file" id="fileAdd" accept="image/png,image/jpeg,image/webp" hidden /></label>
+  </div>
+  <p class="hint">底图尽量小于 2MB，否则这台电脑的浏览器可能存不下。902 自带的那张不能删。</p>
+  <div class="plan-list" id="planList"></div>
+  <div class="toast" id="toast"></div>
+  <script>window.PLAN_ROOT = "../..";</script>
+  <script src="../../shared/util.js?v=20260908-5"></script>
+  <script src="../../shared/types.js?v=20260908-5"></script>
+  <script src="../../shared/factory-902.js?v=20260908-5"></script>
+  <script src="../../shared/store.js?v=20260908-5"></script>
+  <script src="../../shared/svg.js?v=20260908-5"></script>
+  <script src="../../shared/nav.js?v=20260908-5"></script>
+  <script src="app.js?v=20260908-5"></script>
+</body>
+</html>

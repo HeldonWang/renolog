@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>电压降 · 灯光助手</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero hero-tool">
+      <div class="wrap hero-tool-inner">
+        <span class="hero-badge">铜线往返 · 建议 ≤ 3%</span>
+        <h1>电压<em>降</em></h1>
+        <p class="hero-subtitle">低压灯带走太远，末端会发暗发红。24V 比 12V 扛得住。超过 3% 就加粗线、截短，或两端供电。</p>
+      </div>
+    </section>
+    <section class="calc-section">
+      <div class="wrap"><div class="calc-shell">
+        <form id="form">
+          <div class="cf-row cf-dims">
+            <div class="cf-field"><label for="watts">负载 W</label><input id="watts" type="number" value="80" min="1" step="1" /></div>
+            <div class="cf-field"><label for="volts">电压</label>
+              <select id="volts"><option value="24" selected>24V</option><option value="12">12V</option></select>
+            </div>
+            <div class="cf-field"><label for="length">单程长度 m</label><input id="length" type="number" value="8" min="0.1" step="0.1" /></div>
+            <div class="cf-field"><label for="section">线径 mm²</label>
+              <select id="section">
+                <option value="0.75">0.75</option>
+                <option value="1">1.0</option>
+                <option value="1.5" selected>1.5</option>
+                <option value="2.5">2.5</option>
+                <option value="4">4.0</option>
+              </select>
+            </div>
+          </div>
+          <div class="cf-actions"><button class="btn btn-primary cf-submit" type="submit">算压降</button></div>
+          <div class="cf-error" id="err" hidden></div>
+        </form>
+        <div class="calc-result" id="result" hidden></div>
+      </div></div>
+    </section>
+  </main>
+  <script type="module" src="/voltage.ts"></script>
+</body>
+</html>

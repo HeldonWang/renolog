@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>灯光回路 · 装修平面助手</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/theme.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="app-chrome" id="appChrome"></div>
+  <header>
+    <div>
+      <div class="meta" id="planMeta">灯光回路</div>
+      <h1>几开开关 <em>接到哪盏灯</em></h1>
+      <p class="lead">实线 = 火线过开关，按键灯就灭。虚线 = 灯常通电，按键只发信号（灯带常用这种）。颜色表示第几键。点开关看接线，点「改接线」再点灯就能挂上或摘掉。</p>
+    </div>
+    <div class="meta" id="status">自动保存</div>
+  </header>
+  <div class="toolbar">
+    <button type="button" id="btnView" class="active">看回路</button>
+    <button type="button" id="btnEdit">改接线</button>
+    <button type="button" id="btnPreview">点亮预览</button>
+    <button type="button" id="btnUndo" class="ghost">撤销</button>
+    <button type="button" id="btnPrint" class="ghost">打印这一页</button>
+    <button type="button" id="btnReset" class="danger">恢复默认回路</button>
+  </div>
+  <p class="hint" id="hint">点一个开关，右边会出现第 1 / 2 / 3 / 4 键分别管哪些灯。</p>
+  <div class="wrap">
+    <div class="plan-card" id="planCard">
+      <svg id="plan" class="plan" viewBox="0 0 1824 1221" xmlns="http://www.w3.org/2000/svg" aria-label="灯光回路"></svg>
+    </div>
+    <aside>
+      <div class="card" id="legend"></div>
+      <div class="card detail" id="detail">
+        <h2>点一个开关</h2>
+        <p>左边金色圆点是开关，灯泡是灯。选中后，线会连到它管的灯。</p>
+      </div>
+      <div class="card tips">
+        <h2>电工怎么看</h2>
+        <ul>
+          <li>I / II / III / IV 仍是几开（单开到四开）。</li>
+          <li>灯带不要过开关断电，应走虚线（无线）。</li>
+          <li>筒射、晾衣机常通电，不要接到洗衣单开后面。</li>
+          <li>最终以现场水电施工图为准。</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>window.PLAN_ROOT = "../..";</script>
+  <script src="../../shared/util.js?v=20260908-7"></script>
+  <script src="../../shared/types.js?v=20260908-7"></script>
+  <script src="../../shared/factory-902.js?v=20260908-7"></script>
+  <script src="../../shared/store.js?v=20260908-7"></script>
+  <script src="../../shared/svg.js?v=20260908-7"></script>
+  <script src="../../shared/nav.js?v=20260908-7"></script>
+  <script src="app.js?v=20260908-7"></script>
+</body>
+</html>

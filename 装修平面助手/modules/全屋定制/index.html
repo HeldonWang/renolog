@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>西北旺902 · 全屋定制交互</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+SC:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #1a1d21;
+    --panel: #23282e;
+    --line: #3a424c;
+    --text: #e8ecef;
+    --muted: #9aa3ad;
+    --accent: #e8a54b;
+    --accent2: #5b9fd4;
+    --ok: #6fbf7a;
+    --danger: #e07070;
+    --chip: #2c333c;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "IBM Plex Sans SC", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+  }
+  header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    background: #14171b;
+  }
+  header h1 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+  header .sub { color: var(--muted); font-size: 12px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+  button, .file-btn {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: var(--chip);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  button:hover, .file-btn:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #1a1208; border-color: var(--accent); }
+  button.active { outline: 2px solid var(--accent2); }
+  button.danger { color: #ffd0d0; }
+  .stage-wrap {
+    position: relative;
+    overflow: auto;
+    background:
+      radial-gradient(circle at 20% 10%, #252b33 0%, transparent 45%),
+      #12151a;
+  }
+  .stage {
+    position: relative;
+    margin: 16px;
+    transform-origin: 0 0;
+    box-shadow: 0 12px 40px rgba(0,0,0,.45);
+  }
+  .stage img {
+    display: block;
+    max-width: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+  }
+  aside {
+    border-left: 1px solid var(--line);
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .aside-block {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .aside-block h2 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: none;
+    letter-spacing: 0.04em;
+  }
+  .scale-box {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .scale-box strong { color: var(--text); font-weight: 600; }
+  .list {
+    flex: 1;
+    overflow: auto;
+    padding: 8px;
+  }
+  .card {
+    background: var(--chip);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+  .card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .badge {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    background: #3a4552;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .card input[type="text"],
+  .card input[type="number"] {
+    width: 100%;
+    background: #1a1f25;
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 4px;
+    padding: 5px 7px;
+    font: inherit;
+    font-size: 12px;
+  }
+  .grid3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .grid3 label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .meta {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: "IBM Plex Mono", monospace;
+  }
+  .meta b { color: var(--ok); }
+  .sum {
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+    background: #1b2026;
+  }
+  .sum .big {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .hint {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .hint code {
+    font-family: "IBM Plex Mono", monospace;
+    background: #1a1f25;
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+  @media (max-width: 900px) {
+    body { grid-template-columns: 1fr; grid-template-rows: auto 45vh 1fr; }
+    aside { border-left: none; border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>全屋定制交互 · 西北旺 902</h1>
+    <div class="sub">不含厨房 · 尺寸以毫米为准 · 投影 = 宽 × 高</div>
+  </div>
+  <div class="tools">
+    <button type="button" id="btnAdd" class="primary">＋ 添加柜体</button>
+    <button type="button" id="btnCalib">校准比例</button>
+    <button type="button" id="btnRot">旋转 90°</button>
+    <button type="button" id="btnDel" class="danger">删除</button>
+    <button type="button" id="btnZoomIn">放大</button>
+    <button type="button" id="btnZoomOut">缩小</button>
+    <button type="button" id="btnExport">复制摘要</button>
+    <button type="button" id="btnSaveJson" class="primary">保存到文件</button>
+    <button type="button" id="btnLoadJson">打开文件</button>
+    <input type="file" id="fileJson" accept="application/json,.json" hidden />
+    <button type="button" id="btnReset">恢复报价尺寸</button>
+  </div>
+</header>
+
+<div class="stage-wrap" id="stageWrap">
+  <div class="stage" id="stage">
+    <img id="plan" alt="户型平面" src="../../assets/floorplan_plan.png" width="1824" height="1221" />
+    <canvas id="cv" width="1824" height="1221"></canvas>
+  </div>
+</div>
+
+<aside>
+  <div class="aside-block">
+    <h2>比例（保证尺寸准）</h2>
+    <div class="scale-box" id="scaleInfo">加载中…</div>
+    <p class="hint" style="margin:8px 0 0">
+      点「校准比例」：在图上依次点选一段<strong>已知标注</strong>的两端（如主卧开间 <code>4460</code>），再输入毫米数。可分别校 X / Y。
+    </p>
+  </div>
+  <div class="aside-block">
+    <h2>操作</h2>
+    <p class="hint">
+      拖柜体移动；拖角点改大小（毫米跟着变）。右侧直接改宽/深/高更准——以墙面标注为准。
+    </p>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="sum">
+    <div class="hint">已选投影面积合计</div>
+    <div class="big" id="totalArea">0.00 ㎡</div>
+    <div class="hint" id="totalHint">勾选柜体计入合计</div>
+  </div>
+</aside>
+
+<script>
+(function () {
+  const IMG_W = 1824, IMG_H = 1221;
+  const STORAGE_KEY = "nw902-cabinets-v2";
+  const STORAGE_KEY_OLD = "nw902-cabinets-v1";
+
+  /**
+   * 内置比例：按户型外包络与图纸毫米链估算（南北向≈16820，东西向≈8030）。
+   * 打开后建议用「校准比例」点选图上 4460 / 3270 / 8030 等标注复核。
+   * 图幅约定（点位工作台罗盘）：左南、右北、上东、下西。
+   *
+   * 柜体宽高来自「西北旺-产品预估报价」整理版（投影行）；深未单列时按约 600/400。
+   */
+  const DEFAULT_SCALE = {
+    x0: 248, y0: 298, x1: 1760, y1: 1102,
+    mmX: 16820,
+    mmY: 8030,
+  };
+
+  // 主段用于图上矩形；segments 为报价中多段投影（宽×高）
+  const DEFAULT_CABINETS = [
+    { id: "C1", name: "主卧衣柜", x: 700, y: 330, wMm: 1425, dMm: 600, hMm: 2400, rot: 90, on: true,
+      note: "另有矮段 475×1314；投影约 4.04㎡", segments: [[1425,2400],[475,1314]] },
+    { id: "C2", name: "主卧衣帽间", x: 780, y: 360, wMm: 2185, dMm: 600, hMm: 2400, rot: 0, on: true,
+      note: "投影 5.24㎡", segments: [[2185,2400]] },
+    { id: "C3", name: "主卧阳台柜", x: 255, y: 380, wMm: 1060, dMm: 600, hMm: 2400, rot: 90, on: true,
+      note: "投影 2.54㎡", segments: [[1060,2400]] },
+    { id: "C4", name: "次卧衣柜", x: 1400, y: 340, wMm: 1620, dMm: 600, hMm: 2400, rot: 90, on: true,
+      note: "含柜中柜；投影 3.89㎡", segments: [[1620,2400]] },
+    { id: "C5", name: "书房衣柜（多功能）", x: 1420, y: 700, wMm: 1142, dMm: 600, hMm: 2400, rot: 90, on: true,
+      note: "投影 2.74㎡", segments: [[1142,2400]] },
+    { id: "C6", name: "客厅阳台储物柜", x: 260, y: 780, wMm: 1070, dMm: 600, hMm: 2400, rot: 90, on: true,
+      note: "投影 2.57㎡", segments: [[1070,2400]] },
+    { id: "C7", name: "家政柜", x: 1620, y: 900, wMm: 412, dMm: 600, hMm: 2400, rot: 90, on: true,
+      note: "另有矮柜 630×650；投影约 1.40㎡", segments: [[412,2400],[630,650]] },
+    { id: "C8", name: "餐边柜", x: 920, y: 820, wMm: 1100, dMm: 400, hMm: 1280, rot: 0, on: true,
+      note: "另有 705×980、427×1420；岩板台面 1200×400", segments: [[1100,1280],[705,980],[427,1420]] },
+    { id: "C9", name: "门厅柜", x: 1160, y: 960, wMm: 960, dMm: 400, hMm: 980, rot: 0, on: true,
+      note: "另有高段 642×1420（玻璃门）；投影约 1.85㎡", segments: [[960,980],[642,1420]] },
+  ];
+
+  const COLORS = ["#e8a54b", "#5b9fd4", "#6fbf7a", "#c08be0", "#e0c35a", "#5ec4c0", "#e070a0"];
+
+  const plan = document.getElementById("plan");
+  const cv = document.getElementById("cv");
+  const ctx = cv.getContext("2d");
+  const listEl = document.getElementById("list");
+  const scaleInfo = document.getElementById("scaleInfo");
+  const totalArea = document.getElementById("totalArea");
+
+  let zoom = 1;
+  let cabinets = [];
+  let selected = null;
+  let scale = null; // { mmPerPxX, mmPerPxY, calibrated }
+  let mode = "select"; // select | calib1 | calib2
+  let calibAxis = "x";
+  let calibPts = [];
+  let drag = null;
+
+  function mmPerPx() {
+    const sx = scale.mmPerPxX;
+    const sy = scale.mmPerPxY;
+    return { sx, sy };
+  }
+
+  function applyDefaultScale() {
+    const d = DEFAULT_SCALE;
+    scale = {
+      mmPerPxX: d.mmX / (d.x1 - d.x0),
+      mmPerPxY: d.mmY / (d.y1 - d.y0),
+      calibrated: false,
+      note: "内置（外包络）",
+    };
+  }
+
+  function pxSize(cab) {
+    const { sx, sy } = mmPerPx();
+    if (cab.rot % 180 === 0) {
+      return { pw: cab.wMm / sx, ph: cab.dMm / sy };
+    }
+    return { pw: cab.dMm / sx, ph: cab.wMm / sy };
+  }
+
+  function projM2(cab) {
+    return (cab.wMm * cab.hMm) / 1e6;
+  }
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ scale, cabinets, zoom }));
+  }
+
+  function cloneDefaults() {
+    return DEFAULT_CABINETS.map((c) => ({
+      ...c,
+      segments: c.segments ? c.segments.map((s) => s.slice()) : undefined,
+    }));
+  }
+
+  function migrateOldPositions(oldCabs) {
+    const next = cloneDefaults();
+    const byHint = [
+      ["C1", /主卧衣柜/],
+      ["C3", /主卧阳台|阳台柜/],
+      ["C4", /次卧/],
+      ["C5", /多功能|书房/],
+      ["C7", /家政/],
+      ["C8", /餐边/],
+      ["C9", /门厅|鞋柜/],
+      ["C6", /客厅阳台|厅阳台/],
+      ["C2", /衣帽/],
+    ];
+    oldCabs.forEach((o) => {
+      const name = String(o.name || "");
+      for (const [id, re] of byHint) {
+        if (re.test(name)) {
+          const t = next.find((c) => c.id === id);
+          if (t && typeof o.x === "number") {
+            t.x = o.x;
+            t.y = o.y;
+            if (typeof o.rot === "number") t.rot = o.rot;
+          }
+          break;
+        }
+      }
+    });
+    return next;
+  }
+
+  function load() {
+    applyDefaultScale();
+    try {
+      let raw = localStorage.getItem(STORAGE_KEY);
+      let fromOld = false;
+      if (!raw) {
+        const old = localStorage.getItem(STORAGE_KEY_OLD);
+        if (old) {
+          raw = old;
+          fromOld = true;
+        }
+      }
+      if (!raw) {
+        cabinets = cloneDefaults();
+        return;
+      }
+      const data = JSON.parse(raw);
+      if (data.scale && data.scale.mmPerPxX) scale = data.scale;
+      if (fromOld && Array.isArray(data.cabinets)) {
+        cabinets = migrateOldPositions(data.cabinets);
+        save();
+        setTimeout(() => alert("已按报价更新柜体尺寸；尽量保留你以前拖过的位置。请再点「保存到文件」备份。"), 300);
+      } else if (Array.isArray(data.cabinets) && data.cabinets.length) {
+        cabinets = data.cabinets;
+      } else {
+        cabinets = cloneDefaults();
+      }
+      if (data.zoom) zoom = data.zoom;
+    } catch (e) {
+      cabinets = cloneDefaults();
+    }
+  }
+
+  function setZoom(z) {
+    zoom = Math.min(2.5, Math.max(0.4, z));
+    document.getElementById("stage").style.transform = "scale(" + zoom + ")";
+    save();
+  }
+
+  function updateScaleInfo() {
+    const { sx, sy } = mmPerPx();
+    scaleInfo.innerHTML =
+      "<div><strong>X</strong>（图左右 / 南北）1 px ≈ <strong>" + sx.toFixed(3) + "</strong> mm</div>" +
+      "<div><strong>Y</strong>（图上下 / 东西）1 px ≈ <strong>" + sy.toFixed(3) + "</strong> mm</div>" +
+      "<div>状态：" + (scale.calibrated ? "<strong style='color:var(--ok)'>已校准</strong>" : "内置估算，建议校准") +
+      (scale.note ? " · " + scale.note : "") + "</div>";
+  }
+
+  function renderList() {
+    listEl.innerHTML = "";
+    let sum = 0;
+    cabinets.forEach((cab, i) => {
+      if (cab.on) sum += projM2(cab);
+      const card = document.createElement("div");
+      card.className = "card" + (selected === cab.id ? " selected" : "");
+      card.innerHTML =
+        '<div class="card-top">' +
+        '<input type="checkbox" data-k="on" ' + (cab.on ? "checked" : "") + ' />' +
+        '<span class="badge" style="background:' + COLORS[i % COLORS.length] + '22;color:' + COLORS[i % COLORS.length] + '">' + cab.id + "</span>" +
+        '<input type="text" data-k="name" value="' + escapeAttr(cab.name) + '" />' +
+        "</div>" +
+        '<div class="grid3">' +
+        '<label>宽 mm<input type="number" data-k="wMm" step="10" value="' + cab.wMm + '" /></label>' +
+        '<label>深 mm<input type="number" data-k="dMm" step="10" value="' + cab.dMm + '" /></label>' +
+        '<label>高 mm<input type="number" data-k="hMm" step="10" value="' + cab.hMm + '" /></label>' +
+        "</div>" +
+        '<div class="meta">主段投影 <b>' + projM2(cab).toFixed(2) + " ㎡</b> · " +
+        (cab.rot % 180 === 0 ? "宽沿左右" : "宽沿上下") +
+        (cab.note ? "<br/>" + cab.note : "") + "</div>";
+      card.addEventListener("click", (e) => {
+        if (e.target.tagName === "INPUT") return;
+        selected = cab.id;
+        draw();
+        renderList();
+      });
+      card.querySelectorAll("input").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const k = inp.getAttribute("data-k");
+          if (k === "on") cab.on = inp.checked;
+          else if (k === "name") cab.name = inp.value;
+          else cab[k] = Math.max(10, Number(inp.value) || 0);
+          save();
+          draw();
+          renderList();
+        });
+        inp.addEventListener("click", (e) => e.stopPropagation());
+      });
+      listEl.appendChild(card);
+    });
+    totalArea.textContent = sum.toFixed(2) + " ㎡";
+    document.getElementById("totalHint").textContent =
+      "已勾选 " + cabinets.filter((c) => c.on).length + " / " + cabinets.length + " 件";
+  }
+
+  function escapeAttr(s) {
+    return String(s).replace(/"/g, "&quot;");
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, IMG_W, IMG_H);
+    cabinets.forEach((cab, i) => {
+      const { pw, ph } = pxSize(cab);
+      const color = COLORS[i % COLORS.length];
+      ctx.save();
+      ctx.globalAlpha = cab.on ? 0.35 : 0.12;
+      ctx.fillStyle = color;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = selected === cab.id ? 3 : 2;
+      ctx.fillRect(cab.x, cab.y, pw, ph);
+      ctx.globalAlpha = cab.on ? 1 : 0.4;
+      ctx.strokeRect(cab.x, cab.y, pw, ph);
+      // label
+      ctx.fillStyle = color;
+      ctx.fillRect(cab.x, cab.y, 36, 20);
+      ctx.fillStyle = "#111";
+      ctx.font = "600 12px IBM Plex Mono, monospace";
+      ctx.fillText(cab.id, cab.x + 5, cab.y + 14);
+      // handles if selected
+      if (selected === cab.id) {
+        const hs = [[cab.x, cab.y], [cab.x + pw, cab.y], [cab.x, cab.y + ph], [cab.x + pw, cab.y + ph]];
+        ctx.fillStyle = "#fff";
+        hs.forEach(([hx, hy]) => {
+          ctx.fillRect(hx - 4, hy - 4, 8, 8);
+          ctx.strokeRect(hx - 4, hy - 4, 8, 8);
+        });
+      }
+      ctx.restore();
+    });
+    // calib points
+    if (calibPts.length) {
+      ctx.fillStyle = "#5b9fd4";
+      calibPts.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      if (calibPts.length === 2) {
+        ctx.strokeStyle = "#5b9fd4";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(calibPts[0].x, calibPts[0].y);
+        ctx.lineTo(calibPts[1].x, calibPts[1].y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+  }
+
+  function canvasPos(ev) {
+    const rect = cv.getBoundingClientRect();
+    const x = ((ev.clientX - rect.left) / rect.width) * IMG_W;
+    const y = ((ev.clientY - rect.top) / rect.height) * IMG_H;
+    return { x, y };
+  }
+
+  function hitCabinet(x, y) {
+    for (let i = cabinets.length - 1; i >= 0; i--) {
+      const cab = cabinets[i];
+      const { pw, ph } = pxSize(cab);
+      if (x >= cab.x && x <= cab.x + pw && y >= cab.y && y <= cab.y + ph) return cab;
+    }
+    return null;
+  }
+
+  function hitHandle(cab, x, y) {
+    const { pw, ph } = pxSize(cab);
+    const hs = [
+      { corner: "nw", x: cab.x, y: cab.y },
+      { corner: "ne", x: cab.x + pw, y: cab.y },
+      { corner: "sw", x: cab.x, y: cab.y + ph },
+      { corner: "se", x: cab.x + pw, y: cab.y + ph },
+    ];
+    for (const h of hs) {
+      if (Math.abs(x - h.x) <= 8 && Math.abs(y - h.y) <= 8) return h.corner;
+    }
+    return null;
+  }
+
+  cv.addEventListener("pointerdown", (ev) => {
+    const p = canvasPos(ev);
+    if (mode === "calib1" || mode === "calib2") {
+      calibPts.push(p);
+      draw();
+      if (calibPts.length === 2) finishCalib();
+      return;
+    }
+    const cab = selected ? cabinets.find((c) => c.id === selected) : null;
+    if (cab) {
+      const corner = hitHandle(cab, p.x, p.y);
+      if (corner) {
+        drag = { type: "resize", id: cab.id, corner, start: p, orig: { ...cab } };
+        cv.setPointerCapture(ev.pointerId);
+        return;
+      }
+    }
+    const hit = hitCabinet(p.x, p.y);
+    if (hit) {
+      selected = hit.id;
+      drag = { type: "move", id: hit.id, start: p, origX: hit.x, origY: hit.y };
+      cv.setPointerCapture(ev.pointerId);
+      draw();
+      renderList();
+      return;
+    }
+    selected = null;
+    draw();
+    renderList();
+  });
+
+  cv.addEventListener("pointermove", (ev) => {
+    if (!drag) return;
+    const p = canvasPos(ev);
+    const cab = cabinets.find((c) => c.id === drag.id);
+    if (!cab) return;
+    const { sx, sy } = mmPerPx();
+    if (drag.type === "move") {
+      cab.x = drag.origX + (p.x - drag.start.x);
+      cab.y = drag.origY + (p.y - drag.start.y);
+    } else if (drag.type === "resize") {
+      const o = drag.orig;
+      const { pw: opw, ph: oph } = (function () {
+        const t = { ...o };
+        const sx0 = scale.mmPerPxX, sy0 = scale.mmPerPxY;
+        if (t.rot % 180 === 0) return { pw: t.wMm / sx0, ph: t.dMm / sy0 };
+        return { pw: t.dMm / sx0, ph: t.wMm / sy0 };
+      })();
+      let x1 = o.x, y1 = o.y, x2 = o.x + opw, y2 = o.y + oph;
+      if (drag.corner.includes("w")) x1 = p.x;
+      if (drag.corner.includes("e")) x2 = p.x;
+      if (drag.corner.includes("n")) y1 = p.y;
+      if (drag.corner.includes("s")) y2 = p.y;
+      const nw = Math.max(20, x2 - x1);
+      const nh = Math.max(20, y2 - y1);
+      cab.x = Math.min(x1, x2);
+      cab.y = Math.min(y1, y2);
+      if (cab.rot % 180 === 0) {
+        cab.wMm = Math.round(nw * sx / 10) * 10;
+        cab.dMm = Math.round(nh * sy / 10) * 10;
+      } else {
+        cab.dMm = Math.round(nw * sx / 10) * 10;
+        cab.wMm = Math.round(nh * sy / 10) * 10;
+      }
+    }
+    draw();
+    renderList();
+  });
+
+  cv.addEventListener("pointerup", () => {
+    if (drag) {
+      drag = null;
+      save();
+    }
+  });
+
+  function finishCalib() {
+    const a = calibPts[0], b = calibPts[1];
+    const dx = Math.abs(b.x - a.x);
+    const dy = Math.abs(b.y - a.y);
+    const useX = dx >= dy;
+    const px = useX ? dx : dy;
+    const axisName = useX ? "X（左右/南北）" : "Y（上下/东西）";
+    const def = useX ? 4460 : 8030;
+    const mmStr = prompt("这段在图纸上标注多少毫米？\n当前校准轴：" + axisName + "\n像素长度：" + px.toFixed(1), String(def));
+    mode = "select";
+    document.getElementById("btnCalib").classList.remove("active");
+    if (!mmStr) {
+      calibPts = [];
+      draw();
+      return;
+    }
+    const mm = Number(mmStr);
+    if (!(mm > 0) || !(px > 2)) {
+      alert("毫米数无效");
+      calibPts = [];
+      draw();
+      return;
+    }
+    const mpp = mm / px;
+    if (useX) scale.mmPerPxX = mpp;
+    else scale.mmPerPxY = mpp;
+    scale.calibrated = true;
+    scale.note = axisName + " ← " + mm + " mm / " + px.toFixed(1) + " px";
+    calibPts = [];
+    updateScaleInfo();
+    save();
+    draw();
+    renderList();
+    alert("已更新 " + axisName + " 比例。\n建议再校另一轴（再点一次「校准比例」）。");
+  }
+
+  document.getElementById("btnCalib").onclick = () => {
+    mode = "calib1";
+    calibPts = [];
+    document.getElementById("btnCalib").classList.add("active");
+    alert("请在图上点两个点：选一段写着毫米数的墙/开间两端（例如主卧 4460）。\n点两点后会弹出输入框。");
+  };
+
+  document.getElementById("btnAdd").onclick = () => {
+    const n = cabinets.length + 1;
+    const id = "C" + n;
+    cabinets.push({
+      id,
+      name: "新柜体 " + id,
+      x: 800,
+      y: 500,
+      wMm: 1000,
+      dMm: 600,
+      hMm: 2400,
+      rot: 0,
+      on: true,
+    });
+    selected = id;
+    save();
+    draw();
+    renderList();
+  };
+
+  document.getElementById("btnRot").onclick = () => {
+    const cab = cabinets.find((c) => c.id === selected);
+    if (!cab) return alert("先点选一个柜体");
+    cab.rot = (cab.rot + 90) % 180;
+    save();
+    draw();
+    renderList();
+  };
+
+  document.getElementById("btnDel").onclick = () => {
+    if (!selected) return alert("先点选一个柜体");
+    if (!confirm("删除 " + selected + "？")) return;
+    cabinets = cabinets.filter((c) => c.id !== selected);
+    selected = null;
+    save();
+    draw();
+    renderList();
+  };
+
+  document.getElementById("btnZoomIn").onclick = () => setZoom(zoom + 0.15);
+  document.getElementById("btnZoomOut").onclick = () => setZoom(zoom - 0.15);
+
+  document.getElementById("btnReset").onclick = () => {
+    if (!confirm("恢复报价尺寸的 9 个柜体？本机缓存会重写（建议先「保存到文件」）。")) return;
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(STORAGE_KEY_OLD);
+    cabinets = cloneDefaults();
+    applyDefaultScale();
+    save();
+    updateScaleInfo();
+    draw();
+    renderList();
+  };
+
+  document.getElementById("btnSaveJson").onclick = () => {
+    const payload = {
+      version: 2,
+      savedAt: new Date().toISOString(),
+      project: "西北旺902全屋定制（不含厨房）",
+      scale,
+      zoom,
+      cabinets,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "西北旺902_全屋定制柜体_" + new Date().toISOString().slice(0, 10) + ".json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    save();
+    alert("已下载 JSON 文件到「下载」文件夹，并写入浏览器缓存。下次可点「打开文件」恢复。");
+  };
+
+  document.getElementById("btnLoadJson").onclick = () => {
+    document.getElementById("fileJson").click();
+  };
+
+  document.getElementById("fileJson").onchange = (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result));
+        if (data.scale && data.scale.mmPerPxX) scale = data.scale;
+        if (Array.isArray(data.cabinets)) cabinets = data.cabinets;
+        if (data.zoom) zoom = data.zoom;
+        setZoom(zoom);
+        save();
+        updateScaleInfo();
+        draw();
+        renderList();
+        alert("已从文件加载 " + cabinets.length + " 个柜体。");
+      } catch (e) {
+        alert("文件不是有效的柜体 JSON");
+      }
+    };
+    reader.readAsText(f);
+    ev.target.value = "";
+  };
+
+  document.getElementById("btnExport").onclick = () => {
+    const lines = ["西北旺902 全屋定制投影摘要（不含厨房）", "尺寸依据产品预估报价整理", ""];
+    let sumMain = 0;
+    let sumSeg = 0;
+    cabinets.filter((c) => c.on).forEach((c) => {
+      const a = projM2(c);
+      sumMain += a;
+      let seg = 0;
+      if (c.segments && c.segments.length) {
+        c.segments.forEach((s) => { seg += (s[0] * s[1]) / 1e6; });
+        sumSeg += seg;
+      } else sumSeg += a;
+      lines.push(
+        c.id + " " + c.name + "｜主段 " + c.wMm + "×" + c.dMm + "×" + c.hMm + " mm｜主段投影 " + a.toFixed(2) + " ㎡" +
+        (c.segments ? "｜分段合计 " + seg.toFixed(2) + " ㎡" : "")
+      );
+      if (c.note) lines.push("   " + c.note);
+    });
+    lines.push("");
+    lines.push("主段投影合计 " + sumMain.toFixed(2) + " ㎡");
+    lines.push("分段投影合计 " + sumSeg.toFixed(2) + " ㎡（报价总投影写 26.07）");
+    lines.push("比例 X " + scale.mmPerPxX.toFixed(4) + " mm/px · Y " + scale.mmPerPxY.toFixed(4) + " mm/px");
+    const text = lines.join("\n");
+    navigator.clipboard.writeText(text).then(
+      () => alert("已复制到剪贴板\n\n" + text),
+      () => prompt("复制以下内容：", text)
+    );
+  };
+
+  plan.onload = () => {
+    load();
+    setZoom(zoom);
+    updateScaleInfo();
+    draw();
+    renderList();
+  };
+  if (plan.complete) plan.onload();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>灯光助手 — 家装照明计算</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero hero-center">
+      <div class="wrap hero-center-inner">
+        <span class="hero-badge reveal">本机 · 流明法 · 家装舒适照度</span>
+        <h1 class="reveal">灯光助手</h1>
+        <p class="hero-lead reveal">按房间算出流明，再按基础光、重点光、氛围光拆开。</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary btn-lg" href="#calculator">开始计算 <span class="btn-ico">↓</span></a>
+          <a class="btn btn-cta-copper btn-lg" href="/expert.html">咨询灯师傅</a>
+        </div>
+        <div class="hero-trust reveal">
+          <span class="trust-item"><span class="trust-dot"></span> 浏览器里就算</span>
+          <span class="trust-item"><span class="trust-dot"></span> 902 可预填</span>
+          <span class="trust-item"><span class="trust-dot"></span> 分层照明</span>
+          <span class="trust-item"><span class="trust-dot"></span> 开孔 75 / 90 mm</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc-section" id="calculator">
+      <div class="wrap">
+        <div class="section-eyebrow reveal">房间照明计算器</div>
+        <h2 class="section-title reveal">这一间需要多少流明？</h2>
+        <p class="section-lead reveal">输入长宽层高，勾角色，点开选灯具。</p>
+        <div class="calc-shell reveal">
+          <form id="calcForm" novalidate>
+            <div class="cf-row cf-dims">
+              <div class="cf-field"><label for="length">长度</label><input id="length" type="number" value="5" min="0.5" max="30" step="0.1" inputmode="decimal" /></div>
+              <div class="cf-field"><label for="width">宽度</label><input id="width" type="number" value="4" min="0.5" max="20" step="0.1" inputmode="decimal" /></div>
+              <div class="cf-field"><label for="ceiling">层高</label><input id="ceiling" type="number" value="2.8" min="2" max="6" step="0.05" inputmode="decimal" /></div>
+              <div class="cf-field"><label for="preset">预填</label><select id="preset"></select></div>
+            </div>
+            <div class="cf-row cf-cols-2">
+              <div class="cf-field">
+                <label for="room">房间类型</label>
+                <select id="room"></select>
+                <div class="cf-hint" id="luxHint"></div>
+              </div>
+              <div class="cf-field">
+                <label for="level">亮度</label>
+                <select id="level">
+                  <option value="standard" selected>标准（推荐）</option>
+                  <option value="low">低 / 氛围</option>
+                  <option value="high">高一点</option>
+                  <option value="task">任务面（阅读 / 切菜）</option>
+                </select>
+              </div>
+            </div>
+            <div class="cf-field" style="margin-bottom:16px">
+              <label>用哪一层光</label>
+              <div id="layerPicker"></div>
+            </div>
+            <div class="cf-row cf-cols-2">
+              <div class="cf-field cf-actions">
+                <button class="btn btn-primary btn-lg cf-submit" type="submit">计算照明</button>
+                <button class="btn btn-ghost cf-reset" type="reset">重置</button>
+              </div>
+            </div>
+            <details class="cf-advanced">
+              <summary>高级选项（表面、电价）</summary>
+              <div class="cf-row cf-cols-3">
+                <div class="cf-field">
+                  <label for="standard">照度标准</label>
+                  <select id="standard">
+                    <option value="comfort" selected>家装舒适（推荐）</option>
+                    <option value="gb">国标下限 GB 50034</option>
+                  </select>
+                </div>
+                <div class="cf-field">
+                  <label for="stripM">灯带长度（米）</label>
+                  <input id="stripM" type="number" min="0" step="0.1" placeholder="可空，按房间周长估" />
+                </div>
+                <div class="cf-field">
+                  <label for="rate">电价（元/度）</label>
+                  <input id="rate" type="number" min="0" step="0.01" value="0.5" />
+                  <div class="cf-hint">用来估年电费，默认 0.50 元</div>
+                </div>
+              </div>
+              <div class="cf-row cf-cols-2">
+                <div class="cf-field">
+                  <label for="ceilColor">天花</label>
+                  <select id="ceilColor">
+                    <option value="white" selected>白色</option>
+                    <option value="cream">米色</option>
+                    <option value="light_gray">浅灰</option>
+                    <option value="medium_gray">中灰</option>
+                    <option value="dark_gray">深灰</option>
+                  </select>
+                </div>
+                <div class="cf-field">
+                  <label for="wall">墙</label>
+                  <select id="wall">
+                    <option value="white">白色</option>
+                    <option value="beige" selected>米色</option>
+                    <option value="light_yellow">浅黄</option>
+                    <option value="medium">中等</option>
+                    <option value="dark">深色</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cf-row">
+                <div class="cf-field">
+                  <label for="floor">地面</label>
+                  <select id="floor">
+                    <option value="light_wood" selected>浅木</option>
+                    <option value="light_tile">浅瓷砖</option>
+                    <option value="medium_wood">中木</option>
+                    <option value="carpet_light">浅地毯</option>
+                    <option value="dark_wood">深木</option>
+                    <option value="dark_tile">深瓷砖</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+            <div class="cf-error" id="formError" hidden></div>
+          </form>
+          <div class="calc-result" id="result" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pains-section">
+      <div class="wrap">
+        <div class="section-eyebrow reveal">家装常踩的坑</div>
+        <h2 class="section-title reveal">瓦数看不出来亮不亮</h2>
+        <p class="section-lead reveal">包装上的瓦是耗电。地面够不够亮，要看 lux；灯一共吐多少光，要看流明。</p>
+        <div class="pains-grid">
+          <article class="pain-card reveal">
+            <div class="pain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v5" stroke-linecap="round"/><circle cx="12" cy="16" r=".8" fill="currentColor"/></svg></div>
+            <h3>9W 的灯，到底多亮？</h3>
+            <p>同样 9W，光效不同差一截。筒灯大约 90 lm/W，家用吸顶大约 100，射灯大约 90。800 流明才大约相当于以前那颗 60W 白炽灯。</p>
+          </article>
+          <article class="pain-card reveal">
+            <div class="pain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V8h16v12H4Z"/><path d="M8 8V5h8v3"/></svg></div>
+            <h3>卧室和厨房能用同一套数？</h3>
+            <p>不能。国标客厅一般活动只要 100 lux，家装舒适按 150。厨房整体 200，切菜再加局部到 300。</p>
+          </article>
+          <article class="pain-card reveal">
+            <div class="pain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><path d="M5 19h14" stroke-linecap="round"/></svg></div>
+            <h3>三层光叠在一起？</h3>
+            <p>总流明先算出来，再按角色拆。基础光铺面，重点光打点，氛围光走线。不要把射灯和筒灯按满分各加一遍。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <div class="wrap">
+        <div class="feature-split reveal">
+          <div class="feature-text">
+            <div class="section-eyebrow">分层照明</div>
+            <h3 class="feature-title">基础、重点、氛围一次分清楚</h3>
+            <p>按角色拆流明，每层再选灯具。可以多选。</p>
+            <ul class="feature-points">
+              <li>家装舒适照度，国标只作对照</li>
+              <li>天花布点可以打印</li>
+              <li>902 户型尺寸可一键预填</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="feature-window">
+              <div class="fw-head">客厅 · 5 × 4 × 2.8 m · 筒灯</div>
+              <div class="fw-body">
+                <div class="fw-row"><span class="fw-k">目标照度</span><span class="fw-v">150 lux · 家装舒适</span></div>
+                <div class="fw-row"><span class="fw-k">国标下限</span><span class="fw-v">100 lux · GB/T 50034-2024</span></div>
+                <div class="fw-row"><span class="fw-k">筒灯 CU</span><span class="fw-v">约 0.55（宽配光）</span></div>
+                <div class="fw-row"><span class="fw-k">开孔</span><span class="fw-v">75 / 90 mm</span></div>
+              </div>
+              <div class="fw-footer">流明法 · CU × MF · 家装估算</div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-split reverse reveal">
+          <div class="feature-text">
+            <h3 class="feature-title">灯师傅</h3>
+            <p>只顾问装照明。具体数字会去按计算器，不会随口编。</p>
+            <ul class="feature-points">
+              <li>本机填写地址、模型和 Key</li>
+              <li>密钥只存在这台电脑</li>
+              <li>跑题或套问幕后，直接短拒</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="feature-window">
+              <div class="fw-head">灯师傅</div>
+              <div class="fw-body">
+                <div class="fw-row"><span class="fw-k">入口</span><span class="fw-v">顶部菜单</span></div>
+                <div class="fw-row"><span class="fw-k">会用的工具</span><span class="fw-v">算房间 / 查手册</span></div>
+                <div class="fw-row"><span class="fw-k">接口</span><span class="fw-v">设置页</span></div>
+              </div>
+              <div class="fw-footer">本机计算</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools-section" id="tools">
+      <div class="wrap">
+        <div class="tools-head">
+          <h2 class="section-title reveal">全部计算模块</h2>
+          <p class="section-lead reveal">房间、换算、灯带、回路都在这里。</p>
+        </div>
+        <div class="tools-grid" id="toolsGrid"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/main.ts"></script>
+</body>
+</html>

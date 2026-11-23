@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>灯师傅 · 灯光助手</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero hero-tool">
+      <div class="wrap hero-tool-inner">
+        <span class="hero-badge">家装照明顾问</span>
+        <h1>问 <em>灯师傅</em></h1>
+        <p class="hero-subtitle">只顾问装照明。数字走计算器。</p>
+      </div>
+    </section>
+    <section class="calc-section">
+      <div class="wrap">
+        <div class="calc-shell">
+          <p class="chat-banner" id="statusLine">正在准备。</p>
+          <div class="chat-log" id="log" aria-live="polite"></div>
+          <form class="chat-input-row" id="chatForm">
+            <input id="chatInput" maxlength="500" placeholder="例如：5×4 客厅只要筒灯，要多亮？" autocomplete="off" />
+            <button class="btn btn-primary" type="submit" id="sendBtn">发送</button>
+          </form>
+          <div class="hero-cta" style="margin-top:18px;justify-content:flex-start">
+            <button class="btn btn-ghost" type="button" id="newChat">新对话</button>
+            <a class="btn btn-ghost" href="/settings.html">设置接口</a>
+            <a class="btn btn-ghost" href="/#calculator">回计算器</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/expert.ts"></script>
+</body>
+</html>

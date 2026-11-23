@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-store" />
+  <title>西北旺 902 · 点位图</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/theme.css?v=20260908-8" />
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="app-chrome" id="appChrome"></div>
+  <div class="page-top">
+    <div class="page-top-left">
+      <header>
+        <div>
+          <div class="meta">西北旺 HJ-18 · 902 · 点位图</div>
+          <h1>轻智能 <em>点位工作台</em></h1>
+        </div>
+        <div class="meta" id="status">自动保存</div>
+      </header>
+      <div class="toolbar">
+        <button type="button" id="btnView" class="active">看图</button>
+        <button type="button" id="btnEdit">编辑拖动</button>
+        <button type="button" id="btnUndo" class="ghost">撤销</button>
+        <button type="button" id="btnReset" class="danger">恢复最初布置</button>
+      </div>
+      <div class="filters" id="filters"></div>
+      <p class="hint" id="hint">点图标看说明。加点请用右边「新增电点位」「新增灯」或「新增水电预留」。改位置点「编辑拖动」。</p>
+    </div>
+    <aside class="page-top-right">
+      <div class="add-dock">
+        <div class="add-btns">
+          <button type="button" id="btnAddElec">新增电点位</button>
+          <button type="button" id="btnAddLight">新增灯</button>
+          <button type="button" id="btnAddReserve">新增水电预留</button>
+        </div>
+          <p class="legend-note" id="addIdleHint">点「新增电点位」，里面有开关、智能设备、插座。几开和智能/非智能，点开点位详情再改。</p>
+        <div id="addPanel" hidden>
+          <p class="add-msg" id="addMsg"></p>
+          <div class="palette" id="typePalette"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="plan-card" id="planCard">
+      <svg id="plan" class="plan" viewBox="0 0 1824 1221" xmlns="http://www.w3.org/2000/svg" aria-label="户型点位图"></svg>
+    </div>
+    <aside>
+      <div class="card" id="legend"></div>
+      <div class="card detail" id="detail">
+        <h2>点位详情</h2>
+        <p>点左边户型上的图标，看位置和说明。</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="inventory" id="inventory">
+    <div class="card">
+      <div class="inventory-head">
+        <div>
+          <h2>房间清单</h2>
+          <p class="legend-note">规格和说明跟右边点位详情是同一份，改一边另一边会跟着变。挪过点后点「同步房间」。</p>
+        </div>
+        <div class="actions" style="margin:0">
+          <button type="button" id="btnSyncRooms" class="ghost">同步房间</button>
+          <button type="button" id="btnCopyMd" class="ghost">复制 Markdown</button>
+          <button type="button" id="btnExportMd" class="primary">导出 Markdown</button>
+        </div>
+      </div>
+      <div id="roomList"></div>
+    </div>
+  </section>
+
+  <section class="scratch" id="scratch">
+    <div class="card">
+      <div class="inventory-head">
+        <div>
+          <h2>想法</h2>
+          <p class="legend-note">随便写。关页不会丢，点顶栏锈色「保存」会和点位一起记住。</p>
+        </div>
+        <div class="actions" style="margin:0">
+          <button type="button" id="btnCopyNotes" class="ghost">复制想法</button>
+        </div>
+      </div>
+      <textarea id="planNotes" placeholder="比如：主卧灯带要不要再问电工一眼… 客厅人在会不会正对电视…"></textarea>
+    </div>
+  </section>
+  <div class="toast" id="toast"></div>
+
+  <script>window.PLAN_ROOT = "../..";</script>
+  <script src="../../shared/util.js?v=20260908-8"></script>
+  <script src="../../shared/types.js?v=20260908-8"></script>
+  <script src="../../shared/factory-902.js?v=20260908-8"></script>
+  <script src="../../shared/store.js?v=20260908-8"></script>
+  <script src="../../shared/svg.js?v=20260908-8"></script>
+  <script src="../../shared/nav.js?v=20260908-8"></script>
+  <script src="app.js?v=20260908-8"></script>
+</body>
+</html>

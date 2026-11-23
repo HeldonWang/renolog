@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>效果图 · 装修平面助手</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/theme.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="app-chrome" id="appChrome"></div>
+  <header>
+    <div>
+      <div class="meta">博洛尼出的房间效果</div>
+      <h1>效果 <em>图</em></h1>
+      <p class="lead">按版本和房间看图。点一张能放大，左右键可以翻。图还是原来文件夹里的那些，改名后这里会跟着变。</p>
+    </div>
+    <div class="meta" id="status">效果图</div>
+  </header>
+  <div class="toolbar" id="verBar"></div>
+  <div class="filters" id="roomBar"></div>
+  <p class="hint" id="hint">请用「启动工作台」打开，才能读到效果图文件夹。</p>
+  <div class="gallery-grid" id="grid"></div>
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="ghost lb-close" id="lbClose">关掉</button>
+    <button type="button" class="ghost lb-prev" id="lbPrev">上一张</button>
+    <img id="lbImg" alt="" />
+    <button type="button" class="ghost lb-next" id="lbNext">下一张</button>
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>window.PLAN_ROOT = "../..";</script>
+  <script src="../../shared/util.js?v=20260908-5"></script>
+  <script src="../../shared/types.js?v=20260908-5"></script>
+  <script src="../../shared/factory-902.js?v=20260908-5"></script>
+  <script src="../../shared/store.js?v=20260908-5"></script>
+  <script src="../../shared/svg.js?v=20260908-5"></script>
+  <script src="../../shared/nav.js?v=20260908-5"></script>
+  <script src="app.js?v=20260908-5"></script>
+</body>
+</html>

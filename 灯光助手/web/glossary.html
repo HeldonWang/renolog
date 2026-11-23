@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>术语 · 灯光助手</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero hero-tool">
+      <div class="wrap hero-tool-inner">
+        <span class="hero-badge">家装词条</span>
+        <h1>几个要看懂的<em>字</em></h1>
+        <p class="hero-subtitle">包装上的瓦数是耗电。亮不亮看流明。地面够不够亮看 lux。</p>
+      </div>
+    </section>
+    <section class="calc-section">
+      <div class="wrap">
+        <div class="glossary-grid">
+          <article class="glossary-card"><h3>流明 lm</h3><p>灯一共吐出多少光。买灯先看这个，再看瓦数。</p></article>
+          <article class="glossary-card"><h3>勒克斯 lux</h3><p>摊到每平方米地面上的光。lux = 流明 ÷ 面积，再按 CU、MF 折一下。</p></article>
+          <article class="glossary-card"><h3>CU 利用系数</h3><p>灯发出的光，有多少真的落到人活动的高度。浅杯筒灯厂表在客厅大约 0.70；国内深杯防眩估算从 0.55 起，白墙、扁房间会再往上修。</p></article>
+          <article class="glossary-card"><h3>MF 维护系数</h3><p>积灰和灯变老会变暗，所以一开始多留一点。家里 LED 一般取 0.80。</p></article>
+          <article class="glossary-card"><h3>色温 K</h3><p>黄还是白。卧室偏 2700K，厨房、卫生间可以到 4000K。</p></article>
+          <article class="glossary-card"><h3>CRI</h3><p>颜色准不准。吃饭、化妆、切菜建议 90+。</p></article>
+          <article class="glossary-card"><h3>光效 lm/W</h3><p>一瓦能吐多少流明。家里按保守数：筒灯和射灯大约 90，家用吸顶大约 100。广告里的 120 多半是办公面板或芯片，不是整灯。</p></article>
+          <article class="glossary-card"><h3>三层光</h3><p>按角色分，不按灯具型号。每层再选具体灯：基础光可以是吸顶、吊灯或宽角筒灯；重点光可以是射灯、筒灯、洗墙；氛围光可以是灯带、落地灯、壁灯。台灯、镜前、灶台灯是作业光，另加。</p></article>
+          <article class="glossary-card"><h3>开孔</h3><p>筒灯在吊顶上挖的圆。国内常见 75 mm 和 90 mm。</p></article>
+          <article class="glossary-card"><h3>常通电</h3><p>灯一直有电，开关只发信号。灯带、可调光筒射常用。</p></article>
+          <article class="glossary-card"><h3>空开余量</h3><p>长期负荷按空开的 80% 来留。GB 51348 还说：单相照明支路不宜超过 16A，LED 灯具不宜超过 25 个。</p></article>
+          <article class="glossary-card"><h3>电压降</h3><p>低压灯带走远了，末端电压不够就会暗。按 IEC 铜线往返电阻算。≤3% 合格，3–5% 能用，超过 5% 要改线或补电。</p></article>
+        </div>
+        <article class="glossary-card" style="margin-top:16px">
+          <h3>国标下限 · 家装舒适 · 任务面</h3>
+          <p>国标是「宜符合」的维持平均照度，不是无主灯的舒服目标。IES 住宅环境可以更暗，因为默认还有台灯。这里舒适值按天花筒灯当基础面光来取。</p>
+          <table class="source-table">
+            <tr><th>房间</th><th>国标一般</th><th>家装舒适</th><th>任务 / 局部</th></tr>
+            <tr><td>客厅</td><td>100</td><td>150</td><td>300 阅读</td></tr>
+            <tr><td>卧室</td><td>75</td><td>120</td><td>150 床头</td></tr>
+            <tr><td>厨房</td><td>100</td><td>200</td><td>300 切菜</td></tr>
+            <tr><td>卫生间</td><td>100</td><td>150</td><td>300 化妆</td></tr>
+            <tr><td>餐厅</td><td>150</td><td>150</td><td>200</td></tr>
+            <tr><td>走廊</td><td>30</td><td>100 玄关</td><td>125</td></tr>
+            <tr><td>书房</td><td>300</td><td>400</td><td>500</td></tr>
+          </table>
+        </article>
+        <p class="section-lead" style="margin:36px auto 0">国标一般活动对照 GB 50034-2013 表 5.1.1（已核实）。2024 版提高了卧室床头阅读和走廊楼梯间，并新增化妆台，公开解析没有给出新表逐格数字，所以这几项仍用已核实值并在说明里写明。回路用 GB 51348-2019 第 10.6.8 条。铜线电阻用 IEC 60228。压降和灯带长度是低压灯带施工习惯，不是国标硬条文。</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/glossary.ts"></script>
+</body>
+</html>

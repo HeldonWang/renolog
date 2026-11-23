@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>灯带电源 · 灯光助手</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero hero-tool">
+      <div class="wrap hero-tool-inner">
+        <span class="hero-badge">24V · 余量 1.2</span>
+        <h1>灯带<em>电源</em></h1>
+        <p class="hero-subtitle">电源瓦数 ≥ 灯带瓦数 × 1.2。买普通 24V LED 灯带，不要买 COB。单段太长要看电压降那一页。</p>
+      </div>
+    </section>
+    <section class="calc-section">
+      <div class="wrap"><div class="calc-shell">
+        <form id="form">
+          <div class="cf-row cf-dims">
+            <div class="cf-field"><label for="meters">长度 m</label><input id="meters" type="number" value="8" min="0.1" step="0.1" /></div>
+            <div class="cf-field"><label for="wpm">每米瓦数</label>
+              <select id="wpm">
+                <option value="5">5 W/m 氛围</option>
+                <option value="8">8 W/m</option>
+                <option value="10" selected>10 W/m 常用</option>
+                <option value="14">14 W/m 较亮</option>
+              </select>
+            </div>
+            <div class="cf-field"><label for="volts">电压</label>
+              <select id="volts">
+                <option value="24" selected>24V（推荐）</option>
+                <option value="12">12V</option>
+              </select>
+            </div>
+            <div class="cf-field cf-actions"><button class="btn btn-primary cf-submit" type="submit">算电源</button></div>
+          </div>
+          <div class="cf-error" id="err" hidden></div>
+        </form>
+        <div class="calc-result" id="result" hidden></div>
+      </div></div>
+    </section>
+  </main>
+  <script type="module" src="/strip.ts"></script>
+</body>
+</html>

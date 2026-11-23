@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>地漏偏心骑缝 · 保上下对齐的两版切法</title>
+<style>
+  :root {
+    --tile: #f3efe6;
+    --line: #3a3d42;
+    --drain: #c5ccd3;
+    --accent: #b33a2b;
+    --ok: #2f5d50;
+    --bg: #faf8f4;
+    --muted: #5c5c5c;
+    --col: #6b8cae;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: #1a1a1a;
+    line-height: 1.5;
+    padding: 20px 16px 48px;
+  }
+  h1 { font-size: 1.2rem; font-weight: 650; margin: 0 0 8px; }
+  .sub { color: var(--muted); font-size: 0.92rem; margin: 0 0 18px; max-width: 760px; }
+  .sub strong { color: var(--accent); font-weight: 650; }
+  .rules {
+    max-width: 760px;
+    background: #fff;
+    border: 1px solid #e4ddd2;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+  }
+  .rules ul { margin: 6px 0 0; padding-left: 1.2em; }
+  .grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 920px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #e4ddd2;
+    border-radius: 12px;
+    padding: 14px 14px 16px;
+  }
+  .card h2 { margin: 0 0 2px; font-size: 1.02rem; }
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eee8dc;
+    color: #444;
+    margin-bottom: 8px;
+  }
+  .card p, .card li { font-size: 0.88rem; color: #333; }
+  .card ul { margin: 8px 0 0; padding-left: 1.15em; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; border-radius: 8px; background: #fcfbf8; }
+  .now { max-width: 520px; margin-bottom: 18px; }
+  .say {
+    max-width: 760px;
+    margin-top: 18px;
+    background: #fff;
+    border: 1px solid #e4ddd2;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+  <h1>地漏偏心骑缝 · 两版切法（保上下对齐）</h1>
+  <p class="sub">
+    你要的约束我按这个理解：
+    <strong>① 地漏中心坐标不能动</strong>；
+    <strong>② 瓷砖竖缝要上下对齐</strong>（不能整列挪缝、不能做破坏分格的“中心专区”）；
+    <strong>③ 只能改斜切大小，或中间这两块砖内部怎么下刀</strong>。
+  </p>
+
+  <div class="rules">
+    <strong>现状到底别扭在哪</strong>
+    <ul>
+      <li>地漏落在<strong>两块砖的竖缝上</strong>，但中心<strong>并不在这两块合在一起的几何中心</strong>（偏了）。</li>
+      <li>若斜切仍按「整砖四角连过去」，斜切三角形会一大一小，看起来像贴歪。</li>
+      <li>下面几排砖缝要继续对上上面的竖缝 → 所以不能靠挪整列砖来把地漏“居中”。</li>
+    </ul>
+  </div>
+
+  <!-- 现状 -->
+  <div class="card now">
+    <span class="tag">现状示意</span>
+    <h2>竖缝对齐，地漏偏心</h2>
+    <svg viewBox="0 0 440 250" xmlns="http://www.w3.org/2000/svg">
+      <!-- column guides -->
+      <line x1="120" y1="30" x2="120" y2="220" stroke="#6b8cae" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="200" y1="30" x2="200" y2="220" stroke="#b33a2b" stroke-width="2"/>
+      <line x1="280" y1="30" x2="280" y2="220" stroke="#6b8cae" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="200" y="24" text-anchor="middle" font-size="11" fill="#b33a2b">竖缝（对齐线，不能挪）</text>
+
+      <!-- tiles row1 -->
+      <rect x="40" y="40" width="80" height="70" fill="#f3efe6" stroke="#3a3d42"/>
+      <rect x="120" y="40" width="80" height="70" fill="#f3efe6" stroke="#3a3d42"/>
+      <rect x="200" y="40" width="80" height="70" fill="#f3efe6" stroke="#3a3d42"/>
+      <rect x="280" y="40" width="80" height="70" fill="#f3efe6" stroke="#3a3d42"/>
+      <!-- row2 aligned -->
+      <g opacity="0.5" fill="#f3efe6" stroke="#3a3d42">
+        <rect x="40" y="110" width="80" height="70"/>
+        <rect x="120" y="110" width="80" height="70"/>
+        <rect x="200" y="110" width="80" height="70"/>
+        <rect x="280" y="110" width="80" height="70"/>
+      </g>
+
+      <!-- drain center offset on seam: seam x=200, drain at x=188 (偏左) -->
+      <!-- geometric center of two tiles would be x=200 -->
+      <circle cx="188" cy="68" r="3.5" fill="#b33a2b"/>
+      <text x="188" y="58" text-anchor="middle" font-size="10" fill="#b33a2b">地漏中心（偏）</text>
+      <circle cx="200" cy="75" r="2.5" fill="#6b8cae"/>
+      <text x="255" y="78" font-size="10" fill="#6b8cae">两砖几何中心</text>
+      <line x1="188" y1="68" x2="200" y2="75" stroke="#b33a2b" stroke-dasharray="2 2"/>
+
+      <!-- bad envelope to tile corners of left+right as if one - uneven -->
+      <g stroke="#888" stroke-width="1" fill="none">
+        <line x1="120" y1="40" x2="172" y2="52"/>
+        <line x1="280" y1="40" x2="204" y2="52"/>
+        <line x1="120" y1="110" x2="172" y2="84"/>
+        <line x1="280" y1="110" x2="204" y2="84"/>
+      </g>
+      <rect x="172" y="52" width="32" height="32" fill="#c5ccd3" stroke="#3a3d42"/>
+
+      <text x="200" y="210" text-anchor="middle" font-size="12" fill="#b33a2b">斜切若仍连到两砖外角 → 三角一大一小</text>
+      <text x="200" y="228" text-anchor="middle" font-size="11" fill="#666">红点=地漏（不动）　蓝点=两砖正中　蓝虚线=必须保留的竖缝</text>
+    </svg>
+  </div>
+
+  <div class="grid">
+    <!-- 方案1 -->
+    <div class="card">
+      <span class="tag">方案 1 · 只改斜切</span>
+      <h2>斜切正方形「跟地漏走」，不跟砖心走</h2>
+      <p>竖缝、砖格都不动。把斜切的外框改成一个<strong>以地漏中心为中心的正方形</strong>（边长你定，比如 280～320）。四条斜线连到这个正方形的四角，而不是连到两块整砖的外角。</p>
+      <svg viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg">
+        <line x1="120" y1="28" x2="120" y2="200" stroke="#6b8cae" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="200" y1="28" x2="200" y2="200" stroke="#6b8cae" stroke-width="1.5"/>
+        <line x1="280" y1="28" x2="280" y2="200" stroke="#6b8cae" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <rect x="40" y="40" width="80" height="80" fill="#f3efe6" stroke="#3a3d42"/>
+        <rect x="120" y="40" width="80" height="80" fill="#eef6f2" stroke="#3a3d42"/>
+        <rect x="200" y="40" width="80" height="80" fill="#eef6f2" stroke="#3a3d42"/>
+        <rect x="280" y="40" width="80" height="80" fill="#f3efe6" stroke="#3a3d42"/>
+        <g opacity="0.4" fill="#f3efe6" stroke="#3a3d42">
+          <rect x="40" y="120" width="80" height="70"/>
+          <rect x="120" y="120" width="80" height="70"/>
+          <rect x="200" y="120" width="80" height="70"/>
+          <rect x="280" y="120" width="80" height="70"/>
+        </g>
+
+        <!-- square centered on drain 188,68 ; half=36 → 152-224, 32-104 -->
+        <rect x="152" y="32" width="72" height="72" fill="none" stroke="#2f5d50" stroke-width="2"/>
+        <!-- drain -->
+        <rect x="172" y="52" width="32" height="32" fill="#c5ccd3" stroke="#3a3d42"/>
+        <circle cx="188" cy="68" r="2.5" fill="#b33a2b"/>
+        <!-- diagonals to square corners (symmetric around drain) -->
+        <g stroke="#2f5d50" stroke-width="1.6">
+          <line x1="152" y1="32" x2="172" y2="52"/>
+          <line x1="224" y1="32" x2="204" y2="52"/>
+          <line x1="152" y1="104" x2="172" y2="84"/>
+          <line x1="224" y1="104" x2="204" y2="84"/>
+        </g>
+        <!-- show leftover polygons unequal but X is perfect -->
+        <text x="140" y="88" font-size="10" fill="#888">左余料</text>
+        <text x="230" y="88" font-size="10" fill="#888">右余料</text>
+
+        <text x="220" y="220" text-anchor="middle" font-size="12" fill="#2f5d50">绿框=斜切外框（以红点为中心）</text>
+        <text x="220" y="238" text-anchor="middle" font-size="11" fill="#666">竖缝仍穿过地漏；左右余料可以不等，但「X」是正的</text>
+      </svg>
+      <ul>
+        <li><strong>改什么：</strong>只改四条斜切刀线 + 汇水方框大小。</li>
+        <li><strong>不改什么：</strong>地漏中心、所有竖缝、上下排对齐。</li>
+        <li><strong>观感：</strong>眼睛先看正十字/正 X，不太会注意左右余料面积不同。</li>
+        <li><strong>注意：</strong>方框不要超出这两块砖的外轮廓；偏多少，余料就差多少——这是接受偏心的代价。</li>
+      </ul>
+    </div>
+
+    <!-- 方案2 -->
+    <div class="card">
+      <span class="tag">方案 2 · 改中间砖内部分格</span>
+      <h2>两列内做「横带 + 斜切窗」，竖缝不断</h2>
+      <p>竖缝照旧上下对齐。只在<strong>夹地漏的两列</strong>里加一条（或两条）水平裁切，切出一条<strong>等高横带</strong>；横带高度以地漏为上下对称。斜切只做在横带里的小矩形上，小矩形仍以地漏为中心。</p>
+      <svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+        <line x1="120" y1="24" x2="120" y2="210" stroke="#6b8cae" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="200" y1="24" x2="200" y2="210" stroke="#6b8cae" stroke-width="1.5"/>
+        <line x1="280" y1="24" x2="280" y2="210" stroke="#6b8cae" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- outer cols normal -->
+        <rect x="40" y="40" width="80" height="100" fill="#f3efe6" stroke="#3a3d42"/>
+        <rect x="280" y="40" width="80" height="100" fill="#f3efe6" stroke="#3a3d42"/>
+
+        <!-- middle two cols: top strip / band / bottom strip -->
+        <!-- drain at 188,78 ; band 40-116 height 76 centered roughly -->
+        <rect x="120" y="40" width="80" height="22" fill="#ebe6da" stroke="#3a3d42"/>
+        <rect x="200" y="40" width="80" height="22" fill="#ebe6da" stroke="#3a3d42"/>
+        <!-- band -->
+        <rect x="120" y="62" width="80" height="76" fill="#e7f0ea" stroke="#3a3d42"/>
+        <rect x="200" y="62" width="80" height="76" fill="#e7f0ea" stroke="#3a3d42"/>
+        <!-- bottom of same tile row -->
+        <rect x="120" y="138" width="80" height="22" fill="#ebe6da" stroke="#3a3d42"/>
+        <rect x="200" y="138" width="80" height="22" fill="#ebe6da" stroke="#3a3d42"/>
+
+        <g opacity="0.4" fill="#f3efe6" stroke="#3a3d42">
+          <rect x="40" y="160" width="80" height="50"/>
+          <rect x="120" y="160" width="80" height="50"/>
+          <rect x="200" y="160" width="80" height="50"/>
+          <rect x="280" y="160" width="80" height="50"/>
+        </g>
+
+        <!-- small square on drain, within band, centered on 188,100 -->
+        <rect x="154" y="76" width="68" height="48" fill="none" stroke="#2f5d50" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <rect x="172" y="84" width="32" height="32" fill="#c5ccd3" stroke="#3a3d42"/>
+        <circle cx="188" cy="100" r="2.5" fill="#b33a2b"/>
+        <g stroke="#2f5d50" stroke-width="1.5">
+          <line x1="154" y1="76" x2="172" y2="84"/>
+          <line x1="222" y1="76" x2="204" y2="84"/>
+          <line x1="154" y1="124" x2="172" y2="116"/>
+          <line x1="222" y1="124" x2="204" y2="116"/>
+        </g>
+
+        <text x="160" y="56" font-size="10" fill="#666">上余条</text>
+        <text x="160" y="152" font-size="10" fill="#666">下余条</text>
+        <text x="220" y="236" text-anchor="middle" font-size="12" fill="#2f5d50">横带上下对称包住地漏；竖缝不断开</text>
+        <text x="220" y="254" text-anchor="middle" font-size="11" fill="#666">左右两列仍各 80 宽＝和下面砖对齐</text>
+      </svg>
+      <ul>
+        <li><strong>改什么：</strong>只在中间两列加水平裁切 + 横带内的斜切方框。</li>
+        <li><strong>不改什么：</strong>地漏中心、竖缝位置、左右列宽、下面几排分格。</li>
+        <li><strong>观感：</strong>像「窗式」汇水口；偏心被横带对称消化，竖向对齐仍在。</li>
+        <li><strong>注意：</strong>上余条/下余条高度要相等（都按地漏中心算），不要一条厚一条薄。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="say">
+    <strong>跟瓦工怎么说</strong>
+    <p style="margin:8px 0 0"><strong>方案 1：</strong>「竖缝别动，地漏别动。斜切不要连到两块砖的外角；以地漏中心画正方形，斜线只连到这个正方形四角。」</p>
+    <p style="margin:8px 0 0"><strong>方案 2：</strong>「竖缝别动，地漏别动。就中间这两列，上下先裁出等高余条，中间留一条横带；斜切只做在横带里、以地漏为中心。」</p>
+    <p style="margin:10px 0 0;color:#5c5c5c;font-size:0.86rem">
+      想少改刀、现场好执行 → 优先 <strong>方案 1</strong>。<br/>
+      偏心比较大、方案 1 余料一眼能看出大小差 → 用 <strong>方案 2</strong> 把注意力收到横带里。
+    </p>
+  </div>
+</body>
+</html>

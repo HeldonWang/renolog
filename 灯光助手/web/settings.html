@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>设置 · 灯光助手</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero hero-tool">
+      <div class="wrap hero-tool-inner">
+        <span class="hero-badge">本机 · .env</span>
+        <h1>你的<em>接口</em></h1>
+        <p class="hero-subtitle">本机 .env。换供应商要换 Key。</p>
+      </div>
+    </section>
+    <section class="calc-section">
+      <div class="wrap">
+        <form class="calc-shell" id="setForm">
+          <div class="cf-row cf-cols-2">
+            <div class="cf-field">
+              <label for="provider">供应商</label>
+              <select id="provider"></select>
+            </div>
+            <div class="cf-field">
+              <label for="modelPick">模型</label>
+              <select id="modelPick"></select>
+            </div>
+          </div>
+          <div class="cf-field" id="modelCustomWrap" hidden style="margin-top:14px">
+            <label for="model">模型名</label>
+            <input id="model" placeholder="模型 ID" autocomplete="off" />
+          </div>
+          <div class="cf-field" style="margin-top:14px">
+            <label for="baseUrl">接口地址 Base URL</label>
+            <input id="baseUrl" placeholder="https://api.xiaomimimo.com/v1" autocomplete="off" />
+          </div>
+          <div class="cf-field" style="margin-top:14px">
+            <label for="apiKey">API Key</label>
+            <input id="apiKey" type="password" placeholder="留空则不改" autocomplete="off" />
+          </div>
+          <p class="cf-hint" id="providerHint"></p>
+          <p class="cf-hint" id="keyState"></p>
+          <div class="cf-error" id="setError" hidden></div>
+          <div class="cf-actions" style="margin-top:18px"><button class="btn btn-primary cf-submit" type="submit">保存到 .env</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/settings.ts"></script>
+</body>
+</html>
